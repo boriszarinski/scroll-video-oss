@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scroll Video</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="intro">
+    <p class="eyebrow">Scroll-driven video</p>
+    <h1>Scroll to dive in.</h1>
+    <p class="lede">The video below has no play button. Your scroll is the timeline: forward goes deeper, back comes out.</p>
+    <span class="hint" aria-hidden="true">↓</span>
+  </header>
+
+  <section class="scrub" id="scrub">
+    <div class="stage">
+      <video id="video" src="/zoom.mp4" poster="/poster.jpg" muted playsinline preload="auto"></video>
+      <div class="shade"></div>
+      <ol class="captions">
+        <li data-from="0.04" data-to="0.24"><h2>Every frame a keyframe.</h2><p>The clip is encoded all-intra, so seeking to any point is instant.</p></li>
+        <li data-from="0.30" data-to="0.50"><h2>Eased, never jumpy.</h2><p>The playhead chases your scroll position with a little inertia.</p></li>
+        <li data-from="0.56" data-to="0.76"><h2>Pinned while it plays.</h2><p>A sticky stage holds the video in place for five screens of scrolling.</p></li>
+        <li data-from="0.82" data-to="1.01"><h2>Then it lets go.</h2><p>At the end the page scrolls on as normal.</p></li>
+      </ol>
+      <div class="readout" aria-hidden="true"><span id="time">0.00</span> s</div>
+    </div>
+  </section>
+
+  <section class="outro">
+    <h2>That was 8 seconds of video.</h2>
+    <p>One &lt;video&gt;, one scroll listener, no libraries. The footage is an original fractal zoom rendered with ffmpeg.</p>
+    <button id="top" type="button">Back to the top</button>
+  </section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
